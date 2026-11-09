@@ -37,6 +37,11 @@ const BLOCK_PATTERNS = [
   /\b(bull|horse|dog)?sh[i1\*]+t+(ty|s|ted|ting|head|post|posts|posting)?\b/i,
   /\bb[i1\*]tch(es|y|ing)?\b/i,
   /\bass(hole|holes|wipe)\b/i,
+  // Bare "ass" and "damn" compounds leaked 2026-11-09 (r/TikTokCringe "show
+  // love to that ass", r/teenagers "hot damn" and "deadass"). Word boundaries
+  // keep class/assume/assassin safe.
+  /\b(dead|bad|smart|lazy|kick|half|jack|dumb)?ass(es)?\b/i,
+  /\b(god)?damn(ed|it|n)?\b/i,
   /\bd[i1]ck(s|head)?\b/i,
   /\bp[u\*]ss(y|ies)\b/i,
   /\bc[u\*]nt(s)?\b/i,

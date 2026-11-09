@@ -217,3 +217,7 @@ Decided by John Yarosh 2026-10-09, starting with the first Pardot pilot issue (2
 - **New editor fields.** `issue` (masthead issue number) and `teaser` (the hero hook, a condensed take on the Talk About It headline so it does not repeat word for word; falls back to the headline).
 - **Masthead date is the send date.** It shows the Tuesday the issue goes out (pull date plus one day), not the Monday pull date (John Yarosh).
 - **Logo path fix.** `WOL_LOGO_PATH` (base64 preview only) points at the vault under the current macOS account.
+
+## Changes 2026-11-09 (issue 5)
+
+- **Content filter gaps.** Bare "ass" (and compounds like "deadass", "badass") and "damn" / "goddamn" are now blocked in Social Pulse candidates. Three r/teenagers and r/TikTokCringe titles with them reached the 2026-11-09 candidate list. Word boundaries keep "class", "assume" and "assassin" safe.
