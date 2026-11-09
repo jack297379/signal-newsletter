@@ -22,6 +22,9 @@ function flag(item) {
   return tags.length ? ` **[${tags.join(' | ')}]**${adv}` : adv;
 }
 
+// Netflix rows: how long the title has been in the US Top 10.
+const NF_WEEKS = (r) => (r.weeksInTop10 > 1 ? ` (${r.weeksInTop10} weeks in Top 10)` : ' (new this week)');
+
 function numberedList(items, formatter) {
   if (!items || items.length === 0) return '[Source unavailable — editor should check manually]';
   return items.map((item) => `${item.rank}. ${formatter(item)}${flag(item)}`).join('\n');
@@ -29,6 +32,8 @@ function numberedList(items, formatter) {
 
 export function buildTemplate({
   week,
+  netflixFilms,
+  netflixTV,
   movies,
   tv,
   appleMusic,
@@ -73,10 +78,16 @@ ${qaWarnings && qaWarnings.length ? qaWarnings.map((w) => `- ${w}`).join('\n') :
 
 ## What Teens Are Watching
 
-**Popular on TMDB — Movies** *(TMDB's real weekly trending API — not the scraped "Popular" page)*
+**Netflix Top 10 — Movies (US)** *(Netflix's official weekly chart, week ending ${(netflixFilms && netflixFilms[0]?.weekEnding) || 'n/a'}; ratings via TMDB, matched only when TMDB lists the title on Netflix US)*
+${numberedList(netflixFilms, (r) => `${r.title}${NF_WEEKS(r)}`)}
+
+**Netflix Top 10 — TV (US)**
+${numberedList(netflixTV, (r) => `${r.title}${NF_WEEKS(r)}`)}
+
+**Most Talked-About on TMDB — Movies (worldwide)** *(TMDB's weekly trending list: activity on TMDB's own site worldwide. Mixes theatrical, new rent/buy and international releases; not box office or a streaming chart)*
 ${numberedList(movies, (m) => `${m.title} (${m.releaseYear}) — ${scoreLabel(m.score)}`)}
 
-**Popular on TMDB — TV Shows**
+**Most Talked-About on TMDB — TV (worldwide)**
 ${numberedList(tv, (s) => `${s.title} — ${scoreLabel(s.score)}`)}
 
 **YouTube Trending (US)**
