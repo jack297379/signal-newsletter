@@ -220,31 +220,6 @@ function twoLineList(items, formatter) {
 }
 
 
-// Netflix US Top 10 rows (added 2026-11-09; headings say "Top N" from
-// CHART_DEPTH and sit under the matching TMDB chart, John Yarosh 2026-11-16): rank + title (linked to TMDB
-// when the rating lookup matched it), rating chip, and how long it has been
-// in the Top 10 in gray.
-function netflixList(items) {
-  if (!items || items.length === 0) {
-    return `<tr><td style="padding:8px 0; color:${COLORS.inkSecondary}; font-style:italic;">Source unavailable this week.</td></tr>`;
-  }
-  return items
-    .map((item) => {
-      const weeks = item.weeksInTop10 > 1 ? `${item.weeksInTop10} weeks in the Top 10` : 'New this week';
-      return `<tr><td style="padding:8px 0; border-top:1px solid ${COLORS.hairline};"><strong>${item.rank}.</strong> ${maybeLink(tmdbUrl(item, item.kind === 'tv' ? 'tv' : 'movie'), escapeHtml(cleanText(item.title)))}${ratingChip(item, { rated: true })} <span style="font-size:12px; color:${COLORS.inkSecondary};">&ndash; ${weeks}</span></td></tr>`;
-    })
-    .join('\n');
-}
-
-// "week ending Nov 1" from Netflix's YYYY-MM-DD week label.
-function netflixWeekLabel(rows) {
-  const d = rows && rows[0]?.weekEnding;
-  if (!d) return '';
-  const [y, m, day] = d.split('-').map(Number);
-  const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1];
-  return `, week ending ${mon} ${day}`;
-}
-
 // v2 format (2026-10-09, John Yarosh): one shared email for youth leaders
 // AND parents. Charts stay, cut to CHART_DEPTH rows, each row carrying the
 // publisher's own content rating (sources/ratings.js) and shown as is with a
@@ -347,8 +322,6 @@ function chartsGroupHeader(first, last) {
 function realItemIndex(data) {
   const rows = [];
   const add = (list, key, where) => (list || []).forEach((r) => rows.push({ name: String(r[key] || ''), row: r, where }));
-  add(data.netflixFilms, 'title', 'Netflix Movies');
-  add(data.netflixTV, 'title', 'Netflix TV');
   add(data.movies, 'title', 'TMDB Movies');
   add(data.tv, 'title', 'TMDB TV');
   add(data.youtube, 'title', 'YouTube Trending');
@@ -405,7 +378,7 @@ const WHY_WE_SHARE_THIS = 'The Signal is intended to help parents, youth leaders
 
 export function buildBrandedHtml(data) {
   const {
-    week, movies, tv, youtube, appleMusic, christian, netflixFilms = [], netflixTV = [],
+    week, movies, tv, youtube, appleMusic, christian,
     steam, appleGames, appleApps, podcasts,
     talkAboutIt = null, headsUp = [], podcastPicks = [], ministryAngle, socialPick = null,
     surveyUrl = null, logoUrl = null, preheader = null, headsUpIntro = null, pilotNote = null,
@@ -602,9 +575,7 @@ ${SHOW_CYA_ATTRIBUTION ? `
 
   ${sectionBadge(CHART_SECTIONS[0], 'What Teens Are Watching')}
   ${chartBlock('Movies – Most Talked-About on TMDB (Worldwide)', scoredList(top(movies), 'movie'))}
-  ${netflixFilms.length ? chartBlock(`Netflix – Top ${CHART_DEPTH} Movies (US${netflixWeekLabel(netflixFilms)})`, netflixList(top(netflixFilms))) : ''}
   ${chartBlock('TV – Most Talked-About on TMDB (Worldwide)', scoredList(top(tv), 'tv'))}
-  ${netflixTV.length ? chartBlock(`Netflix – Top ${CHART_DEPTH} Shows (US${netflixWeekLabel(netflixTV)})`, netflixList(top(netflixTV))) : ''}
   ${chartBlock('YouTube – Trending (US)', twoLineList(top(youtube), (v) => ({ title: v.title, meta: `${cleanText(v.channel)} – ${v.views} views` })), { last: true })}
 
   ${sectionBadge(CHART_SECTIONS[1], 'What Teens Are Hearing')}

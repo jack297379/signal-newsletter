@@ -5,7 +5,6 @@
 
 import { writeFileSync, mkdirSync } from 'fs';
 import { getTrendingMovies, getTrendingTV } from './sources/tmdb.js';
-import { getNetflixTopFilms, getNetflixTopTV } from './sources/netflix.js';
 import { getChristianTop10 } from './sources/billboard.js';
 import { getSteamTopSellers } from './sources/steam.js';
 import { getAppleTopFreeGames, getAppleTopFreeApps, getAppleTopSongs } from './sources/apple.js';
@@ -38,8 +37,6 @@ async function run() {
   console.log('Signal — pulling this week\'s data sources...\n');
 
   const tasks = [
-    safeCall('Netflix Films', getNetflixTopFilms),
-    safeCall('Netflix TV', getNetflixTopTV),
     safeCall('TMDB Movies', getTrendingMovies),
     safeCall('TMDB TV', getTrendingTV),
     safeCall('Apple Music', getAppleTopSongs),
@@ -105,8 +102,6 @@ async function run() {
 
   const draft = buildTemplate({
     week,
-    netflixFilms: byLabel['Netflix Films'],
-    netflixTV: byLabel['Netflix TV'],
     movies: byLabel['TMDB Movies'],
     tv: byLabel['TMDB TV'],
     appleMusic: byLabel['Apple Music'],
@@ -131,8 +126,6 @@ async function run() {
   const jsonPath = `./output/${week}.json`;
   writeFileSync(jsonPath, JSON.stringify({
     week,
-    netflixFilms: byLabel['Netflix Films'] || [],
-    netflixTV: byLabel['Netflix TV'] || [],
     movies: byLabel['TMDB Movies'] || [],
     tv: byLabel['TMDB TV'] || [],
     youtube: byLabel['YouTube'] || [],

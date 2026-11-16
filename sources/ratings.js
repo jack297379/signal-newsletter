@@ -16,8 +16,6 @@
 // Sources (all verified live 2026-10-09):
 //   TMDB  /movie/{id}/release_dates  -> US certification (MPA)
 //   TMDB  /tv/{id}/content_ratings   -> US TV rating
-//   TMDB  /search + /watch/providers -> Netflix Top 10 rows (exact title,
-//                                       must stream on Netflix US; 2026-11-09)
 //   iTunes lookup?id=a,b,c           -> songs: trackExplicitness;
 //                                       apps: trackContentRating + advisories
 //   apps.apple.com/us/app/id{N}      -> apps: the age rating the storefront
@@ -68,34 +66,6 @@ async function tmdbTvRating(id) {
   const data = await fetchJsonWithRetry(`${TMDB}/tv/${id}/content_ratings?api_key=${TMDB_KEY}`, { label: `TMDB tv ${id} ratings` });
   const us = (data.results || []).find((r) => r.iso_3166_1 === 'US');
   return us?.rating ? { rating: us.rating } : null;
-}
-
-// Netflix Top 10 rows carry no ids (added 2026-11-09). Find the TMDB record
-// by exact title, and accept it only if TMDB lists it as streaming on Netflix
-// in the US, so a same-named film never lends its rating to the wrong title.
-// No confident match means no rating (the row shows "Not rated"), never a guess.
-function normTitle(t) {
-  return String(t || '').toLowerCase().replace(/[\u2018\u2019']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
-}
-
-async function netflixTmdbMatch(row) {
-  const kind = row.kind === 'tv' ? 'tv' : 'movie';
-  const q = encodeURIComponent(row.show || row.title);
-  const data = await fetchJsonWithRetry(`${TMDB}/search/${kind}?query=${q}&api_key=${TMDB_KEY}`, { label: `TMDB search ${row.show}` });
-  const want = normTitle(row.show || row.title);
-  const exact = (data.results || [])
-    .filter((r) => normTitle(kind === 'tv' ? r.name : r.title) === want || normTitle(kind === 'tv' ? r.original_name : r.original_title) === want)
-    .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
-    .slice(0, 4);
-  for (const cand of exact) {
-    const wp = await fetchJsonWithRetry(`${TMDB}/${kind}/${cand.id}/watch/providers?api_key=${TMDB_KEY}`, { label: `TMDB providers ${cand.id}` });
-    const us = wp.results?.US;
-    const onNetflix = [...(us?.flatrate || []), ...(us?.ads || [])].some((p) => /^netflix/i.test(p.provider_name || ''));
-    if (!onNetflix) continue;
-    const rating = kind === 'tv' ? await tmdbTvRating(cand.id) : await tmdbMovieRating(cand.id);
-    return { id: cand.id, ...(rating || {}) };
-  }
-  return null;
 }
 
 // One batched call for a whole list. Returns Map(id -> result row).
@@ -212,12 +182,7 @@ export async function addContentFlags(byLabel) {
 
   await eachRow(byLabel['Steam'], 'Steam', notes, (g) => (g.id ? steamRating(g.id) : null));
 
-  if (TMDB_KEY) {
-    await eachRow(byLabel['Netflix Films'], 'Netflix Films', notes, netflixTmdbMatch);
-    await eachRow(byLabel['Netflix TV'], 'Netflix TV', notes, netflixTmdbMatch);
-  }
-
-  for (const label of ['Netflix Films', 'Netflix TV', 'TMDB Movies', 'TMDB TV', 'YouTube', 'Apple Music', 'Christian Songs', 'Steam', 'Apple Games', 'Apple All Apps']) {
+  for (const label of ['TMDB Movies', 'TMDB TV', 'YouTube', 'Apple Music', 'Christian Songs', 'Steam', 'Apple Games', 'Apple All Apps']) {
     for (const row of byLabel[label] || []) {
       const name = row.title || row.name;
       if (hasCrudeTitle(name)) row.crudeTitle = true;
