@@ -228,3 +228,4 @@ Decided by John Yarosh 2026-10-09, starting with the first Pardot pilot issue (2
 
 - **First live Netflix pull.** Netflix Films and Netflix TV came back clean in the Monday run (week ending 2026-11-08).
 - **Content filter gap.** The politics pattern matched only "government" and "administration", so an r/teenagers title about "national governments" reached the candidates. Both now match their plurals.
+- **Watching section grouped by type (John Yarosh).** Order is now TMDB movies, Netflix movies, TMDB TV, Netflix TV, then YouTube. The Netflix headings say "Top 5" (from `CHART_DEPTH`) instead of "Top 10", since the email shows five rows.

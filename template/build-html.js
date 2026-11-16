@@ -220,7 +220,8 @@ function twoLineList(items, formatter) {
 }
 
 
-// Netflix US Top 10 rows (added 2026-11-09): rank + title (linked to TMDB
+// Netflix US Top 10 rows (added 2026-11-09; headings say "Top N" from
+// CHART_DEPTH and sit under the matching TMDB chart, John Yarosh 2026-11-16): rank + title (linked to TMDB
 // when the rating lookup matched it), rating chip, and how long it has been
 // in the Top 10 in gray.
 function netflixList(items) {
@@ -600,10 +601,10 @@ ${SHOW_CYA_ATTRIBUTION ? `
   ${chartsGroupHeader(CHART_SECTIONS[0], CHART_SECTIONS[CHART_SECTIONS.length - 1])}
 
   ${sectionBadge(CHART_SECTIONS[0], 'What Teens Are Watching')}
-  ${netflixFilms.length || netflixTV.length ? `${chartBlock(`Netflix – Top 10 Movies (US${netflixWeekLabel(netflixFilms)})`, netflixList(top(netflixFilms)))}
-  ${chartBlock(`Netflix – Top 10 Shows (US${netflixWeekLabel(netflixTV)})`, netflixList(top(netflixTV)))}` : ''}
   ${chartBlock('Movies – Most Talked-About on TMDB (Worldwide)', scoredList(top(movies), 'movie'))}
+  ${netflixFilms.length ? chartBlock(`Netflix – Top ${CHART_DEPTH} Movies (US${netflixWeekLabel(netflixFilms)})`, netflixList(top(netflixFilms))) : ''}
   ${chartBlock('TV – Most Talked-About on TMDB (Worldwide)', scoredList(top(tv), 'tv'))}
+  ${netflixTV.length ? chartBlock(`Netflix – Top ${CHART_DEPTH} Shows (US${netflixWeekLabel(netflixTV)})`, netflixList(top(netflixTV))) : ''}
   ${chartBlock('YouTube – Trending (US)', twoLineList(top(youtube), (v) => ({ title: v.title, meta: `${cleanText(v.channel)} – ${v.views} views` })), { last: true })}
 
   ${sectionBadge(CHART_SECTIONS[1], 'What Teens Are Hearing')}
