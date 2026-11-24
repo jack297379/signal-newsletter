@@ -456,7 +456,7 @@ export function buildBrandedHtml(data) {
   const headsUpHtml = headsUpRows.length
     ? headsUpRows.map((h) => `
         <tr><td style="padding:10px 0; border-top:1px solid ${COLORS.hairline}; font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6;">
-          <strong>${maybeLink(h.where === 'App Store Apps' || h.where === 'App Store Games' ? appStoreUrl(h.row) : h.where === 'Steam' ? steamUrl(h.row) : null, escapeHtml(h.basedOn))}</strong>${ratingChip(h.row)}${h.where ? ` <span style="color:${COLORS.inkSecondary}; font-size:12px;">(${escapeHtml(h.where)})</span>` : ''}<br>
+          <strong>${maybeLink(h.offChart && h.url ? h.url : h.where === 'App Store Apps' || h.where === 'App Store Games' ? appStoreUrl(h.row) : h.where === 'Steam' ? steamUrl(h.row) : null, escapeHtml(h.basedOn))}</strong>${ratingChip(h.row)}${h.where ? ` <span style="color:${COLORS.inkSecondary}; font-size:12px;">(${escapeHtml(h.where)})</span>` : ''}<br>
           ${copy(h.note)}
         </td></tr>`).join('\n')
     : `<tr><td style="padding:10px 0; font-family:Arial, sans-serif; font-size:14px; color:${COLORS.inkSecondary}; font-style:italic;">Nothing flagged this week.</td></tr>`;
