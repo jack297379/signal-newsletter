@@ -393,6 +393,13 @@ export function buildBrandedHtml(data) {
   }
   const headsUpRows = (headsUp || []).map((h) => {
     if (h.placeholder) return { ...h, row: {} };
+    // Off-chart item (John Yarosh 2026-11-24, for GTA VI: console-only, so
+    // it can never appear on the Steam chart). Opt-in only, and it must name
+    // where it is sold, so a typo in basedOn still fails the guard below.
+    if (h.offChart) {
+      if (!h.where) throw new Error(`buildBrandedHtml: off-chart Heads Up item "${h.basedOn}" needs a "where" label.`);
+      return { ...h, row: { rating: h.rating || null } };
+    }
     const hit = findReal(index, h.basedOn);
     if (!hit || hit.where === 'Social Pulse') {
       throw new Error(`buildBrandedHtml: Heads Up item "${h.basedOn}" is not a row in this week's charts. Refusing to render.`);
