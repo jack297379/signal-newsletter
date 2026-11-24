@@ -230,3 +230,7 @@ Decided by John Yarosh 2026-10-09, starting with the first Pardot pilot issue (2
 - **Content filter gap.** The politics pattern matched only "government" and "administration", so an r/teenagers title about "national governments" reached the candidates. Both now match their plurals.
 - **Watching section grouped by type (John Yarosh).** Order is now TMDB movies, Netflix movies, TMDB TV, Netflix TV, then YouTube. The Netflix headings say "Top 5" (from `CHART_DEPTH`) instead of "Top 10", since the email shows five rows.
 - **Netflix removed (John Yarosh, same day).** John did not like how the Netflix charts looked, and one service's chart did not give the overview he wanted. `sources/netflix.js`, the Netflix rating lookup in `sources/ratings.js`, and both Netflix charts in the email and the `.md` draft are gone; the run no longer downloads the Netflix file. The Watching section is back to TMDB movies, TMDB TV, YouTube, and the TMDB "Most Talked-About (Worldwide)" labels stay. To bring it back, start from commit 868bf93.
+
+## Changes 2026-11-24 (issue 7)
+
+- **Off-chart Heads Up items.** A Heads Up item can set `offChart: true` with a required `where` label (and optional `rating`) for a title that cannot appear on our charts. First use: Grand Theft Auto VI, which is console-only, so it never shows on the Steam chart (PC sales). Every other item still must match a chart row exactly.
