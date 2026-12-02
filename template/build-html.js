@@ -480,8 +480,14 @@ export function buildBrandedHtml(data) {
   // with plain meanings for parents and leaders. Editor-picked and verified
   // (see skills/signal-weekly-run.md); every term needs a meaning and a source
   // link so readers can check it. Optional `sayIt` gives pronunciation.
+  // Optional `label` ("Mature meaning" / "Can be hurtful") marks terms with
+  // a mature or hurtful meaning (John Yarosh, 2026-12-02); the definition
+  // itself must stay non-graphic.
   const slangItems = (slang || []).filter((t) => t && t.term);
   slangItems.forEach((t) => {
+    if (t.label && !['Mature meaning', 'Can be hurtful'].includes(t.label)) {
+      throw new Error(`buildBrandedHtml: Slang Check label "${t.label}" must be "Mature meaning" or "Can be hurtful".`);
+    }
     if (!t.meaning || !t.source?.url) {
       throw new Error(`buildBrandedHtml: Slang Check term "${t.term}" needs a meaning and a source { label, url }. Refusing to render.`);
     }
@@ -491,7 +497,7 @@ export function buildBrandedHtml(data) {
   const afterCharts = 6 + shift;
   const slangHtml = slangItems.map((t, i) => `
         <tr><td style="padding:12px 0; ${i ? `border-top:1px solid ${COLORS.hairline};` : ''} font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6;">
-          <span style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:17px; color:${COLORS.darkBlue};">${escapeHtml(t.term)}</span>${t.sayIt ? ` <span style="font-size:13px; color:${COLORS.inkSecondary};">(say &ldquo;${escapeHtml(t.sayIt)}&rdquo;)</span>` : ''}<br>
+          <span style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:17px; color:${COLORS.darkBlue};">${escapeHtml(t.term)}</span>${t.sayIt ? ` <span style="font-size:13px; color:${COLORS.inkSecondary};">(say &ldquo;${escapeHtml(t.sayIt)}&rdquo;)</span>` : ''}${t.label ? `<span style="display:inline-block; margin-left:8px; padding:1px 6px; border-radius:3px; font-family:Arial, sans-serif; font-size:10px; font-weight:bold; letter-spacing:0.5px; vertical-align:2px; background:${COLORS.darkBlue}; color:#ffffff;">${escapeHtml(t.label)}</span>` : ''}<br>
           ${copy(t.meaning)}${t.example ? `<br><span style="font-style:italic; color:${COLORS.inkSecondary};">&ldquo;${escapeHtml(t.example)}&rdquo;</span>` : ''}<br>
           <span style="font-size:12px; color:${COLORS.inkSecondary};">Source: ${maybeLink(t.source.url, escapeHtml(t.source.label || 'link'))}</span>
         </td></tr>`).join('\n');

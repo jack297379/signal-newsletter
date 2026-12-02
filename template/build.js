@@ -72,8 +72,9 @@ ${qaWarnings && qaWarnings.length ? qaWarnings.map((w) => `- ${w}`).join('\n') :
 ## Slang Check (parents and leaders)
 
 > EDITOR: 1 to 3 Gen Alpha / Gen Z terms (editor.json "slang": term, optional sayIt, meaning, source { label, url }).
-> Each meaning checked in at least two sources, one a dictionary or major news outlet. No sexual, drug, slur, or bullying
-> terms, no politics, and no repeats of earlier issues. Optional; leave "slang" out and the section is skipped.
+> Each meaning checked in at least two sources, one a dictionary or major news outlet. Mature or hurtful terms are OK with
+> a plain, non-graphic definition and label "Mature meaning" or "Can be hurtful" (max one per issue, John approves).
+> No slurs, no politics, no repeats of earlier issues. Optional; leave "slang" out and the section is skipped.
 
 ---
 

@@ -238,3 +238,4 @@ Decided by John Yarosh 2026-10-09, starting with the first Pardot pilot issue (2
 ## Changes 2026-12-02
 
 - **Slang Check section (John Yarosh).** Optional section after Heads Up: 1 to 3 Gen Alpha / Gen Z terms with a plain meaning and a source link, from editor.json `slang` (`term`, optional `sayIt`, `meaning`, `source: { label, url }`; optional `slangIntro`). The template refuses to render a term without a meaning and a source. When present it is section 03 and the charts and later sections renumber themselves (charts 04 to 06); issues without it render as before. The `.md` draft has an editor prompt for it.
+- **Slang Check labels (John Yarosh, same day).** Terms with a mature or hurtful meaning are allowed with a plain, non-graphic definition and `label` "Mature meaning" or "Can be hurtful" (shown as a dark chip next to the term; any other label refuses to render). At most one labeled term per issue; slurs themselves stay out.
