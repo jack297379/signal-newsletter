@@ -284,6 +284,7 @@ function questionList(label, questions) {
 // The three chart sections share one un-numbered group header and legend
 // (design review 2026-10-19), placed before the first chart section bar.
 const CHART_SECTIONS = ['03', '04', '05'];
+const pad2 = (n) => String(n).padStart(2, '0');
 
 function legendChip(label, style) {
   return `<span style="display:inline-block; padding:1px 6px; border-radius:3px; font-family:Arial, sans-serif; font-size:10px; font-weight:bold; letter-spacing:0.5px; ${style}">${label}</span>`;
@@ -382,7 +383,7 @@ export function buildBrandedHtml(data) {
     steam, appleGames, appleApps, podcasts,
     talkAboutIt = null, headsUp = [], podcastPicks = [], ministryAngle, socialPick = null,
     surveyUrl = null, logoUrl = null, preheader = null, headsUpIntro = null, pilotNote = null,
-    heroBgUrl = null, issue = null, teaser = null,
+    heroBgUrl = null, issue = null, teaser = null, slang = [], slangIntro = null,
   } = data;
 
   // Structural guardrails: the feature and the heads-up items must point at
@@ -475,6 +476,26 @@ export function buildBrandedHtml(data) {
   // Pilot-only "what changed" note (John Yarosh, 2026-10-19): tells the
   // feedback group what was changed so they can react to it. Editor field
   // pilotNote = { heading, items: [...] }; omit it once the pilot ends.
+  // Slang Check (John Yarosh, 2026-12-02): 1 to 3 Gen Alpha / Gen Z terms
+  // with plain meanings for parents and leaders. Editor-picked and verified
+  // (see skills/signal-weekly-run.md); every term needs a meaning and a source
+  // link so readers can check it. Optional `sayIt` gives pronunciation.
+  const slangItems = (slang || []).filter((t) => t && t.term);
+  slangItems.forEach((t) => {
+    if (!t.meaning || !t.source?.url) {
+      throw new Error(`buildBrandedHtml: Slang Check term "${t.term}" needs a meaning and a source { label, url }. Refusing to render.`);
+    }
+  });
+  const shift = slangItems.length ? 1 : 0;
+  const CS = CHART_SECTIONS.map((n) => pad2(Number(n) + shift));
+  const afterCharts = 6 + shift;
+  const slangHtml = slangItems.map((t, i) => `
+        <tr><td style="padding:12px 0; ${i ? `border-top:1px solid ${COLORS.hairline};` : ''} font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6;">
+          <span style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:17px; color:${COLORS.darkBlue};">${escapeHtml(t.term)}</span>${t.sayIt ? ` <span style="font-size:13px; color:${COLORS.inkSecondary};">(say &ldquo;${escapeHtml(t.sayIt)}&rdquo;)</span>` : ''}<br>
+          ${copy(t.meaning)}${t.example ? `<br><span style="font-style:italic; color:${COLORS.inkSecondary};">&ldquo;${escapeHtml(t.example)}&rdquo;</span>` : ''}<br>
+          <span style="font-size:12px; color:${COLORS.inkSecondary};">Source: ${maybeLink(t.source.url, escapeHtml(t.source.label || 'link'))}</span>
+        </td></tr>`).join('\n');
+
   const pilotNoteHtml = pilotNote?.items?.length
     ? `
   <tr><td style="padding:0 32px 20px 32px;">
@@ -578,29 +599,37 @@ ${SHOW_CYA_ATTRIBUTION ? `
     </table>
   </td></tr>
 
-  ${chartsGroupHeader(CHART_SECTIONS[0], CHART_SECTIONS[CHART_SECTIONS.length - 1])}
+  ${slangItems.length ? `${sectionBadge('03', 'Slang Check')}
+  <tr><td style="padding:16px 32px 24px 32px;">
+    <div style="font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6; margin-bottom:4px;">${copy(slangIntro || 'What it means when your teen says it.')}</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      ${slangHtml}
+    </table>
+  </td></tr>
+` : ''}
+  ${chartsGroupHeader(CS[0], CS[CS.length - 1])}
 
-  ${sectionBadge(CHART_SECTIONS[0], 'What Teens Are Watching')}
+  ${sectionBadge(CS[0], 'What Teens Are Watching')}
   ${chartBlock('Movies – Most Talked-About on TMDB (Worldwide)', scoredList(top(movies), 'movie'))}
   ${chartBlock('TV – Most Talked-About on TMDB (Worldwide)', scoredList(top(tv), 'tv'))}
   ${chartBlock('YouTube – Trending (US)', twoLineList(top(youtube), (v) => ({ title: v.title, meta: `${cleanText(v.channel)} – ${v.views} views` })), { last: true })}
 
-  ${sectionBadge(CHART_SECTIONS[1], 'What Teens Are Hearing')}
+  ${sectionBadge(CS[1], 'What Teens Are Hearing')}
   ${chartBlock('Apple Music – Top Songs', plainList(top(appleMusic), songLine, songListen))}
   ${chartBlock('Christian Songs', plainList(top(christian), songLine, songListen))}
   ${chartBlock(`Apple Podcasts – Picks From This Week's Top ${podcasts?.length || 20}`, podcastRows.length ? plainList(podcastRows, (p) => escapeHtml(cleanText(p.name)), (p) => listenLine(applePodcastUrl(p), 'Apple Podcasts', cleanText(p.name))) : `<tr><td style="padding:8px 0; color:${COLORS.inkSecondary}; font-style:italic;">[EDITOR: pick up to 5 shows from the Top 20 (names only), skipping news and political talk]</td></tr>`, { last: true })}
 
-  ${sectionBadge(CHART_SECTIONS[2], 'What Teens Are Playing')}
+  ${sectionBadge(CS[2], 'What Teens Are Playing')}
   ${chartBlock('Steam – Top Sellers', plainList(top(steam), (g) => maybeLink(steamUrl(g), escapeHtml(cleanText(g.title))), null, { rated: true }))}
   ${chartBlock('App Store – Top Free Games', plainList(top(appleGames), (a) => `${maybeLink(appStoreUrl(a), escapeHtml(cleanText(a.name)))} <span style="color:${COLORS.inkSecondary};">– ${escapeHtml(cleanText(a.developer))}</span>`, null, { rated: true }))}
   ${chartBlock('App Store – Top Free Apps', plainList(top(appleApps), (a) => `${maybeLink(appStoreUrl(a), escapeHtml(cleanText(a.name)))} <span style="color:${COLORS.inkSecondary};">– ${escapeHtml(a.category)}</span>`, null, { rated: true }), { last: true })}
 
-  ${socialPick ? `${sectionBadge('06', 'Trend Watch')}
+  ${socialPick ? `${sectionBadge(pad2(afterCharts), 'Trend Watch')}
   <tr><td style="padding:20px 32px 24px 32px;">
     ${socialSectionHtml}
   </td></tr>` : ''}
 
-  ${sectionBadge(socialPick ? '07' : '06', 'Ministry Angle')}
+  ${sectionBadge(pad2(afterCharts + (socialPick ? 1 : 0)), 'Ministry Angle')}
   <tr><td style="padding:24px 32px 28px 32px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${COLORS.darkBlue}; border-radius:8px;">
       <tr><td style="padding:24px 26px;">

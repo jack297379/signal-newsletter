@@ -234,3 +234,7 @@ Decided by John Yarosh 2026-10-09, starting with the first Pardot pilot issue (2
 ## Changes 2026-11-24 (issue 7)
 
 - **Off-chart Heads Up items.** A Heads Up item can set `offChart: true` with a required `where` label (and optional `rating`) for a title that cannot appear on our charts. First use: Grand Theft Auto VI, which is console-only, so it never shows on the Steam chart (PC sales). Every other item still must match a chart row exactly.
+
+## Changes 2026-12-02
+
+- **Slang Check section (John Yarosh).** Optional section after Heads Up: 1 to 3 Gen Alpha / Gen Z terms with a plain meaning and a source link, from editor.json `slang` (`term`, optional `sayIt`, `meaning`, `source: { label, url }`; optional `slangIntro`). The template refuses to render a term without a meaning and a source. When present it is section 03 and the charts and later sections renumber themselves (charts 04 to 06); issues without it render as before. The `.md` draft has an editor prompt for it.

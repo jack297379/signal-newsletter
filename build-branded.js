@@ -90,6 +90,8 @@ const html = buildBrandedHtml({
   pilotNote: editor?.pilotNote || null,
   issue: editor?.issue || null,
   teaser: editor?.teaser || null,
+  slang: editor?.slang || [],
+  slangIntro: editor?.slangIntro || null,
 });
 
 const outPath = `./output/${week}-design.html`;

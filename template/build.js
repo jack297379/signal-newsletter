@@ -69,6 +69,12 @@ ${qaWarnings && qaWarnings.length ? qaWarnings.map((w) => `- ${w}`).join('\n') :
 > EDITOR: 0 to 2 chart items worth a closer look (exact chart title), with one plain sentence each.
 > Say only what the rating, the publisher's content notes, or the chart shows. Flagged rows are marked **[ ]** below.
 
+## Slang Check (parents and leaders)
+
+> EDITOR: 1 to 3 Gen Alpha / Gen Z terms (editor.json "slang": term, optional sayIt, meaning, source { label, url }).
+> Each meaning checked in at least two sources, one a dictionary or major news outlet. No sexual, drug, slur, or bullying
+> terms, no politics, and no repeats of earlier issues. Optional; leave "slang" out and the section is skipped.
+
 ---
 
 ## What Teens Are Watching
