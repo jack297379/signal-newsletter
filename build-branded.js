@@ -17,7 +17,8 @@
 //                    "headline": "...", "whatItIs": "...", "whyItMatters": "...",
 //                    "atHome": ["...", "..."], "inYouthGroup": ["...", "..."],
 //                    "scripture": { "reference": "...", "text": "..." } },
-//   "podcastPicks": [ "<exact chart name>", ... up to 5 ],
+//   "podcastPicks": [ "<exact chart name>" | { "name": "<exact chart name>", "why": "one or two sentences" }, ... up to 5 ],
+//   "podcastIntro": "..." | null,      // line above the picks: how they were chosen (2026-12-08)
 //   "headsUp":      [ { "basedOn": "<exact chart title>", "note": "..." } ],  // 0 to 2
 //   "socialPick":   { "source": "...", "title": "...", "blurb": "..." } | null,
 //   "ministryAngle": "...",
@@ -92,6 +93,7 @@ const html = buildBrandedHtml({
   teaser: editor?.teaser || null,
   slang: editor?.slang || [],
   slangIntro: editor?.slangIntro || null,
+  podcastIntro: editor?.podcastIntro || null,
 });
 
 const outPath = `./output/${week}-design.html`;

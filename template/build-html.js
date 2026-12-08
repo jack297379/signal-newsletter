@@ -383,7 +383,7 @@ export function buildBrandedHtml(data) {
     steam, appleGames, appleApps, podcasts,
     talkAboutIt = null, headsUp = [], podcastPicks = [], ministryAngle, socialPick = null,
     surveyUrl = null, logoUrl = null, preheader = null, headsUpIntro = null, pilotNote = null,
-    heroBgUrl = null, issue = null, teaser = null, slang = [], slangIntro = null,
+    heroBgUrl = null, issue = null, teaser = null, slang = [], slangIntro = null, podcastIntro = null,
   } = data;
 
   // Structural guardrails: the feature and the heads-up items must point at
@@ -418,7 +418,9 @@ export function buildBrandedHtml(data) {
     if (!row) {
       throw new Error(`buildBrandedHtml: podcast pick "${name}" does not match any entry in this week's real podcast chart. Refusing to render a fabricated pick.`);
     }
-    return row;
+    // Optional "why" line per pick (John Yarosh, 2026-12-08): pick may be
+    // { name, why }. Plain strings still render names only.
+    return { ...row, why: typeof pick === 'object' && pick.why ? pick.why : null };
   }).sort((a, b) => a.rank - b.rank); // list in chart order, not pick order
 
   let logoSrc = logoUrl;
@@ -623,7 +625,7 @@ ${SHOW_CYA_ATTRIBUTION ? `
   ${sectionBadge(CS[1], 'What Teens Are Hearing')}
   ${chartBlock('Apple Music – Top Songs', plainList(top(appleMusic), songLine, songListen))}
   ${chartBlock('Christian Songs', plainList(top(christian), songLine, songListen))}
-  ${chartBlock(`Apple Podcasts – Picks From This Week's Top ${podcasts?.length || 20}`, podcastRows.length ? plainList(podcastRows, (p) => escapeHtml(cleanText(p.name)), (p) => listenLine(applePodcastUrl(p), 'Apple Podcasts', cleanText(p.name))) : `<tr><td style="padding:8px 0; color:${COLORS.inkSecondary}; font-style:italic;">[EDITOR: pick up to 5 shows from the Top 20 (names only), skipping news and political talk]</td></tr>`, { last: true })}
+  ${chartBlock(`Apple Podcasts – Picks From This Week's Top ${podcasts?.length || 20}`, podcastRows.length ? `${podcastIntro ? `<tr><td style="padding:0 0 8px 0; font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6;">${copy(podcastIntro)}</td></tr>` : ''}${plainList(podcastRows, (p) => `<strong>${escapeHtml(cleanText(p.name))}</strong>`, (p) => `${p.why ? `<span style="font-size:14px; color:${COLORS.ink}; line-height:1.6;">${copy(p.why)}</span><br>` : ''}${listenLine(applePodcastUrl(p), 'Apple Podcasts', cleanText(p.name))}`)}` : `<tr><td style="padding:8px 0; color:${COLORS.inkSecondary}; font-style:italic;">[EDITOR: pick up to 5 shows from the Top 20 (names only), skipping news and political talk]</td></tr>`, { last: true })}
 
   ${sectionBadge(CS[2], 'What Teens Are Playing')}
   ${chartBlock('Steam – Top Sellers', plainList(top(steam), (g) => maybeLink(steamUrl(g), escapeHtml(cleanText(g.title))), null, { rated: true }))}
