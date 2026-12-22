@@ -21,7 +21,7 @@ s = re.sub(r'<(br|/tr|/div|/p)[^>]*>', '\n', s)
 s = re.sub(r'<[^>]+>', '', s)
 s = html.unescape(s)
 lines = [re.sub(r'[ \t\xa0]+', ' ', l).strip() for l in s.split('\n')]
-lines = ['Scores are TMDB user scores out of 10.' if l == 'Title TMDB Score / 10' else l for l in lines]
+lines = ['Scores are TMDB user scores out of 10.' if l == 'Title TMDB score / 10' else l for l in lines]
 out = []
 for l in lines:
     if l or (out and out[-1]):

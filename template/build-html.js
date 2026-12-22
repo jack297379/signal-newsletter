@@ -180,7 +180,7 @@ function tidyTitle(title) {
 // Renders a scored list (movies/TV): rank + title, score right-aligned, under
 // a column header. Release year dropped 2026-10-19 (redundant in a "trending
 // this week" list). Score is TMDB's user vote average (sources/tmdb.js).
-const SCORE_HEADER = `<tr><td style="padding:0 0 6px 0; font-size:11px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:${COLORS.inkSecondary};">Title</td><td style="padding:0 0 6px 0; font-size:11px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:${COLORS.inkSecondary}; text-align:right;">TMDB Score / 10</td></tr>`;
+const SCORE_HEADER = `<tr><td style="padding:0 0 6px 0; font-size:12px; font-weight:bold; color:${COLORS.inkSecondary};">Title</td><td style="padding:0 0 6px 0; font-size:12px; font-weight:bold; color:${COLORS.inkSecondary}; text-align:right;">TMDB score / 10</td></tr>`;
 function scoredList(items, kind) {
   if (!items || items.length === 0) {
     return `<tr><td style="padding:8px 0; color:${COLORS.inkSecondary}; font-style:italic;">Source unavailable this week.</td></tr>`;
@@ -277,7 +277,7 @@ function chartBlock(label, rowsHtml, { last = false } = {}) {
 function questionList(label, questions) {
   if (!questions || !questions.length) return '';
   return `
-          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; color:${COLORS.darkBlue}; text-transform:uppercase; margin:16px 0 6px 0;">${escapeHtml(label)}</div>
+          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.darkBlue}; margin:16px 0 6px 0;">${escapeHtml(label)}</div>
           ${questions.map((q) => `<div style="font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6; margin:0 0 6px 0; padding-left:14px; text-indent:-14px;">&bull;&nbsp; ${copy(q)}</div>`).join('\n          ')}`;
 }
 
@@ -302,7 +302,7 @@ function chartsGroupHeader(first, last) {
     <tr><td style="padding:0; background:${COLORS.pickCardBg};">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr><td style="padding:16px 32px 18px 32px;">
-          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; color:${COLORS.darkBlue}; text-transform:uppercase; margin-bottom:6px;">How to Read the Charts</div>
+          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.darkBlue}; margin-bottom:6px;">How to read the charts</div>
           <div style="font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6; margin-bottom:12px;">Sections ${range} show what is actually popular this week, as is. Tags are the publisher's own ratings: movie and TV ratings, Apple's explicit and age ratings, and ESRB.</div>
           <table role="presentation" cellpadding="0" cellspacing="0" border="0">
             <tr>
@@ -446,7 +446,7 @@ export function buildBrandedHtml(data) {
   const talkHtml = `
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${COLORS.pickCardBg}; border-radius:8px;">
         <tr><td style="padding:22px 24px;">
-          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; color:${COLORS.inkSecondary}; text-transform:uppercase; margin-bottom:6px;">From this week's charts</div>
+          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.inkSecondary}; margin-bottom:6px;">From this week's charts</div>
           <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:19px; color:${COLORS.darkBlue}; line-height:1.3; margin-bottom:12px;">${copy(t.headline || '[EDITOR: headline]')}</div>
           <div style="font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6; margin-bottom:10px;"><strong>What it is.</strong> ${copy(t.whatItIs || '[EDITOR: two or three sentences, only what the data shows]')}</div>
           <div style="font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6;"><strong>Why it matters.</strong> ${copy(t.whyItMatters || '[EDITOR: why it matters for teens]')}</div>
@@ -468,7 +468,7 @@ export function buildBrandedHtml(data) {
     ? `
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${COLORS.pickCardBg}; border-radius:8px;">
         <tr><td style="padding:20px 24px;">
-          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; color:${COLORS.darkBlue}; text-transform:uppercase; margin-bottom:6px;">Trend Watch${socialPick.source ? ` &middot; <span style="font-weight:400; letter-spacing:0; text-transform:none;">Spotted on ${escapeHtml(socialPick.source)}</span>` : ''}</div>
+          <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.darkBlue}; margin-bottom:6px;">Trend watch${socialPick.source ? ` &middot; <span style="font-weight:400;">Spotted on ${escapeHtml(socialPick.source)}</span>` : ''}</div>
           <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:15px; color:${COLORS.darkBlue}; margin-bottom:6px;">${copy(socialPick.title)}</div>
           <div style="font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6;">${copy(socialPick.blurb)}</div>
         </td></tr>
@@ -507,7 +507,7 @@ export function buildBrandedHtml(data) {
   const pilotNoteHtml = pilotNote?.items?.length
     ? `
   <tr><td style="padding:0 32px 20px 32px;">
-    <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; color:${COLORS.darkBlue}; text-transform:uppercase; margin:0 0 6px 0;">${copy(pilotNote.heading || 'What changed this week')}</div>
+    <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.darkBlue}; margin:0 0 6px 0;">${copy(pilotNote.heading || 'What changed this week')}</div>
     ${pilotNote.items.map((i) => `<div style="font-family:Arial, sans-serif; font-size:14px; color:${COLORS.ink}; line-height:1.6; margin:0 0 4px 0; padding-left:14px; text-indent:-14px;">&bull;&nbsp; ${copy(i)}</div>`).join('\n    ')}
   </td></tr>`
     : '';
@@ -551,7 +551,7 @@ ${preheader ? `<div style="display:none; max-height:0; overflow:hidden; mso-hide
                 <td valign="middle" style="padding:0;">
                   <img src="${logoSrc}" alt="Word of Life" width="120" height="22" style="display:block; width:120px; height:auto; border:0; font-family:Arial, sans-serif; font-size:13px; font-weight:bold; color:#ffffff;">
                 </td>
-                <td valign="middle" align="right" style="padding:0; font-family:Arial, sans-serif; font-size:12px; font-weight:bold; letter-spacing:1.5px; color:#ffffff; text-transform:uppercase; white-space:nowrap;">
+                <td valign="middle" align="right" style="padding:0; font-family:Arial, sans-serif; font-size:13px; font-weight:bold; color:#ffffff; white-space:nowrap;">
                   ${issue ? `Issue ${escapeHtml(issue)}&nbsp;&nbsp;<span style="color:${COLORS.lightBlue};">/</span>&nbsp;&nbsp;` : ''}${formatSendDate(week)}
                 </td>
               </tr>
@@ -572,7 +572,7 @@ ${preheader ? `<div style="display:none; max-height:0; overflow:hidden; mso-hide
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr><td style="border-top:1px solid ${COLORS.hairlineOnDark}; font-size:0; line-height:0; height:1px;">&nbsp;</td></tr>
               <tr>
-                <td style="padding-top:16px; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:12px; letter-spacing:2px; color:${COLORS.lightBlue}; text-transform:uppercase;">This Week</td>
+                <td style="padding-top:16px; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.lightBlue};">This week</td>
               </tr>
               <tr>
                 <td style="padding-top:6px; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:22px; line-height:29px; color:#ffffff;">${heroTeaser}</td>
@@ -641,7 +641,7 @@ ${SHOW_CYA_ATTRIBUTION ? `
   <tr><td style="padding:24px 32px 28px 32px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${COLORS.darkBlue}; border-radius:8px;">
       <tr><td style="padding:24px 26px;">
-        <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; color:${COLORS.lightBlue}; text-transform:uppercase; margin-bottom:10px;">Worth Naming Out Loud</div>
+        <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.lightBlue}; margin-bottom:10px;">Worth naming out loud</div>
         <div style="font-family:Georgia, 'Noto Serif', serif; font-style:italic; font-size:16px; color:#ffffff; line-height:1.6;">${copy(ministryAngle)}</div>
       </td></tr>
     </table>
@@ -651,7 +651,7 @@ ${surveyHtml}
 
   <tr>
     <td style="padding:20px 32px 24px 32px; border-top:1px solid ${COLORS.hairline};">
-      <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; color:${COLORS.darkBlue}; text-transform:uppercase; margin:0 0 6px 0;">Why We Share This</div>
+      <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight:700; font-size:13px; color:${COLORS.darkBlue}; margin:0 0 6px 0;">Why we share this</div>
       <div style="font-family:Arial, sans-serif; font-size:12px; color:${COLORS.inkSecondary}; line-height:1.6;">${WHY_WE_SHARE_THIS}</div>
     </td>
   </tr>
